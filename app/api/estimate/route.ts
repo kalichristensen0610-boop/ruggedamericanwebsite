@@ -2,6 +2,7 @@ import {NextResponse} from 'next/server';
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import nodemailer from 'nodemailer';
+import {makeWebsiteLead,syncWebsiteLead} from '../../../lib/ghl-estimate';
 
 export const runtime='nodejs';
 
@@ -206,6 +207,20 @@ export async function POST(req:Request){
       html,
       attachments:attachment?[attachment]:[],
     });
+
+    // Only accepted, validated and successfully emailed submissions may sync.
+    // A CRM outage must not discard an estimate already delivered to the team.
+    const websiteLead=makeWebsiteLead(data,form,smsConsent.receivedAt);
+    try{
+      const synced=await syncWebsiteLead(websiteLead);
+      if(synced.status==='not-configured') console.error('GHL estimate sync is not configured. Submission: '+websiteLead.submissionId);
+    }catch(syncError){
+      console.error('GHL estimate sync failed. Submission: '+websiteLead.submissionId,syncError instanceof Error?syncError.message:'Unknown error');
+      try{
+        await transport.sendMail({from:{name:'RuggedAmericanExteriors.com',address:SMTP_FROM_EMAIL||SMTP_USER},to:DESTINATION_EMAIL,
+          subject:'ACTION REQUIRED | Website estimate CRM sync failed',text:'The estimate was delivered by email, but GoHighLevel sync failed. Do not text unless informational SMS consent is recorded and DND permits it. Please handle this lead manually.\n\nSubmission: '+websiteLead.submissionId+'\n\n'+text});
+      }catch{console.error('CRM failure notification could not be delivered. Submission: '+websiteLead.submissionId);}
+    }
 
     const gutterCampaign=String(form.get('landing_page')||'').trim();
     const leadId=['estimate-a','fall-seamless-gutters-500-off','fencing-15-off'].includes(gutterCampaign)?randomUUID():undefined;
