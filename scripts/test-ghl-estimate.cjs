@@ -10,6 +10,7 @@ function api({dnd=false,status='inactive',duplicate=false,failure=false}={}){
  const calls=[];const fetcher=async(url,init)=>{const body=init.body?JSON.parse(init.body):undefined;calls.push({url,body});
  let result={};if(url.endsWith('/customFields'))result={customFields:[{fieldKey:'contact.requested_service',id:'service'},{fieldKey:'contact.sms_transactional_consent',id:'consent'}]};
  else if(url.endsWith('/upsert'))result={contact:{id:'internal-test',dnd,dndSettings:{SMS:{status}},tags:duplicate?['rae-website-estimate-consented']:[]}};
+ else if(url.endsWith('/internal-test'))result={contact:{id:'internal-test',dnd,dndSettings:{SMS:{status}},tags:duplicate?['rae-website-estimate-consented']:[]}};
  else if(url.endsWith('/notes')&&!body)result={notes:duplicate?[{body:'Website submission '+lead().submissionId}]:[]};
  if(failure&&url.endsWith('/notes')&&body)return new Response('{}',{status:500});
  return new Response(JSON.stringify(result),{status:200});};return {calls,options:{token:'test-only',locationId:'test-location',fetcher}};
