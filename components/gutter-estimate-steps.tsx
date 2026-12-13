@@ -1,4 +1,5 @@
 'use client';
+import {SmsConsent} from './sms-consent';
 import {useEffect,useRef,useState} from 'react';
 import './gutter-estimate-steps.css';
 const keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
@@ -36,6 +37,7 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  <fieldset hidden={step!==2}><legend className="rae-wizard-sr">{projectKind==='gutters'?'Gutter':projectKind==='concrete'?'Concrete':'Fence'} project</legend>{choices('project_type',projectKind==='concrete'?['Driveway','Patio','Sidewalk or walkway','Shop slab or foundation','Stamped / decorative concrete','Demolition & replacement','Other / Not sure']:projectKind==='fencing'?['Wood Fencing','Wrought Iron Fencing','Chain Link','Pipe Fencing','Gates','Other']:['New seamless gutters','Gutter replacement','Gutter guards','Gutter repair','Gutter cleaning','Not sure / Need advice'])}</fieldset>
  <fieldset hidden={step!==3}><legend className="rae-wizard-sr">Timeline</legend>{choices('project_timeline',['As soon as possible','Within a month','1 to 3 months','Just planning / Getting prices'])}</fieldset>
  <fieldset hidden={step!==4}><legend className="rae-wizard-sr">Your contact information</legend><div className="rae-wizard-names">{field('First name','first_name','text','given-name')}{field('Last name','last_name','text','family-name')}</div>{field('Phone number','phone','tel','tel')}{field('Email address','email','email','email')}{field('Property address or ZIP','address','text','street-address')}</fieldset>
+ {step===4&&<SmsConsent/>}
  <div className="rae-wizard-actions">{step>0&&<button type="button" className="rae-wizard-back" disabled={sending} onClick={()=>go(step-1)}>Back</button>}<button className="rae-wizard-next" type="submit" disabled={sending}>{sending?'Sending…':step<4?'Next →':'Get My Free Estimate'}</button></div>
  <input type="hidden" name="name" value={((values.first_name||'')+' '+(values.last_name||'')).trim()}/>
  <input type="hidden" name="service" value={values.project_type||''}/>
@@ -44,6 +46,6 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  {keys.map(key=><input type="hidden" key={key} name={key} value={attribution[key]||''}/>)}
  <div className="rae-wizard-sr" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
  {error&&<p role="alert">We couldn’t send your request. Please try again or call (817) 262-7170.</p>}
- <p className="rae-wizard-note">By submitting, you agree that Rugged American Exteriors may contact you about this request.{campaign==='seamless-gutters-10-off'?' The 10% offer applies to eligible seamless gutter installation and replacement; offer terms apply.':''}</p>
+ <p className="rae-wizard-note">Submitting requests an estimate; SMS consent is optional and collected separately above.{campaign==='seamless-gutters-10-off'?' The 10% offer applies to eligible seamless gutter installation and replacement; offer terms apply.':''}</p>
  </form>;
 }

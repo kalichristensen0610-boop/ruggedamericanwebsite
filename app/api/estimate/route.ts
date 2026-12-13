@@ -150,6 +150,22 @@ export async function POST(req:Request){
     const attribution=attributionKeys
       .map(key=>[key,String(form!.get(key)||'').trim()] as const)
       .filter(([,value])=>value);
+    const smsConsent={
+      transactional:form.get('sms_transactional_consent')==='yes',
+      marketing:form.get('sms_marketing_consent')==='yes',
+      version:String(form.get('sms_consent_version')||'not provided').slice(0,40),
+      receivedAt:new Date().toISOString(),
+      page:String(form.get('landing_page')||form.get('return_to')||'unknown').slice(0,500),
+    };
+    const consentText=[
+      'SMS consent record:',
+      'Informational SMS: '+(smsConsent.transactional?'Opted in':'NOT opted in'),
+      'Marketing SMS: '+(smsConsent.marketing?'Opted in':'NOT opted in'),
+      'Disclosure version: '+smsConsent.version,
+      'Received at (UTC): '+smsConsent.receivedAt,
+      'Form page: '+smsConsent.page,
+      'Only send SMS for the message types explicitly opted into. A phone number or preferred contact choice is not SMS permission.',
+    ].join('\n');
     const text=[
       'New website request from RuggedAmericanExteriors.com',
       '',
@@ -159,6 +175,8 @@ export async function POST(req:Request){
       `Requested service: ${data.service}`,
       `Property address or ZIP: ${data.address}`,
       `Preferred contact: ${data.contact}`,
+      '',
+      consentText,
       '',
       'Customer message:',
       data.message,
@@ -175,6 +193,7 @@ export async function POST(req:Request){
         <tr><th align="left">Property address or ZIP</th><td>${escapeHtml(data.address)}</td></tr>
         <tr><th align="left">Preferred contact</th><td>${escapeHtml(data.contact)}</td></tr>
       </table>
+      <h2>SMS consent record</h2><p>${escapeHtml(consentText).replace(/\n/g,'<br>')}</p>
       <h2>Customer message</h2><p>${escapeHtml(data.message).replace(/\n/g,'<br>')}</p>
       ${attribution.length?`<h2>Advertising attribution</h2><table cellpadding="7" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#dddddd">${attribution.map(([key,value])=>`<tr><th align="left">${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join('')}</table>`:''}`;
 

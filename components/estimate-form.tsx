@@ -1,4 +1,5 @@
 'use client';
+import {SmsConsent} from './sms-consent';
 
 import {useEffect,useState} from 'react';
 import {Button} from './ui/button';
@@ -92,9 +93,10 @@ export function EstimateForm({compact=false,fixedService}:{compact?:boolean;fixe
     <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
       <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
     </div>
+    <SmsConsent/>
     <Button disabled={state==='sending'} type="submit">{state==='sending'?'Sending…':'Request my free estimate'}</Button>
     {state!=='idle'&&<p role="status" aria-live="polite" className={state==='success'?'border-l-4 border-green-700 bg-green-50 p-3 font-bold text-green-900':state==='error'?'border-l-4 border-red-700 bg-red-50 p-3 font-bold text-red-900':'font-bold text-ink/65'}>{message}</p>}
-    <p className="text-xs text-ink/55">{compact?'We’ll reach out about your free estimate. All fields are required.':'Required fields must be completed. Photos may be JPG, PNG, or WebP up to 8 MB. Your information is sent securely to Rugged American Exteriors so we can respond to your request.'}</p>
+    <p className="text-xs text-ink/55">{compact?'We’ll reach out about your free estimate. Complete the required contact and project fields. SMS consent is optional.':'Required fields must be completed. Photos may be JPG, PNG, or WebP up to 8 MB. Your information is sent securely to Rugged American Exteriors so we can respond to your request.'}</p>
   </form>;
 }
 
