@@ -66,19 +66,19 @@ export async function syncWebsiteLead(lead:WebsiteLead,options:{token?:string;lo
   const contact=result.contact as Contact|undefined;
   if(!contact?.id) throw new Error('GHL did not return a contact ID.');
   const path='/contacts/'+encodeURIComponent(contact.id);
+  const smsDnd=contact.dndSettings?.SMS?.status||contact.dndSettings?.sms?.status;
+  const eligible=lead.transactionalConsent&&!contact.dnd&&(!smsDnd||smsDnd==='inactive');
   const notes=await request(path+'/notes');
   const marker='Website submission '+lead.submissionId;
   const recorded=notes.notes?.some((note:{body?:string})=>note.body?.includes(marker));
   if(!recorded){
     await request(path+'/notes',{body:[marker,'Requested service: '+lead.requestedService,'Project selection: '+lead.project,'Form page: '+lead.page,'Received at (UTC): '+lead.receivedAt,
-      'Informational SMS consent: '+(lead.transactionalConsent?'yes':'no'),'Marketing SMS consent: '+(lead.marketingConsent?'yes':'no'),'Disclosure version: '+(lead.consentVersion||'missing'),
+      'Informational SMS consent: '+(lead.transactionalConsent?'yes':'no'),'Marketing SMS consent: '+(lead.marketingConsent?'yes':'no'),'Disclosure version: '+(lead.consentVersion||'missing'),'SMS eligibility: '+eligible+'; global DND: '+String(contact.dnd)+'; SMS DND: '+String(smsDnd),
       'Consent is optional; phone entry or contact preference is not permission. Existing DND/STOP remains in force.',
       'Disclosure: Rugged American Exteriors informational messages about estimate requests, appointments and project updates; frequency varies; message/data rates may apply; HELP for help; STOP to opt out.',
       'Privacy: https://ruggedamericanexteriors.com/privacy-policy','Terms: https://ruggedamericanexteriors.com/terms-and-conditions','Project details: '+lead.message,
       'Advertising attribution: '+JSON.stringify(lead.attribution)].join('\n')});
   }
-  const smsDnd=contact.dndSettings?.SMS?.status||contact.dndSettings?.sms?.status;
-  const eligible=lead.transactionalConsent&&!contact.dnd&&(!smsDnd||smsDnd==='inactive');
   // Add only after all fields and the consent audit record are saved. Repeated adds are idempotent.
   if(eligible&&!contact.tags?.includes(VERIFIED_ESTIMATE_TAG)) await request(path+'/tags',{tags:[VERIFIED_ESTIMATE_TAG]});
   return {status:'synced' as const,contactId:contact.id,eligible,duplicate:!!recorded};

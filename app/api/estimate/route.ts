@@ -213,6 +213,7 @@ export async function POST(req:Request){
     const websiteLead=makeWebsiteLead(data,form,smsConsent.receivedAt);
     try{
       const synced=await syncWebsiteLead(websiteLead);
+      if(synced.status==='synced') console.info('GHL estimate synced. Submission: '+websiteLead.submissionId+'; SMS eligible: '+synced.eligible);
       if(synced.status==='not-configured') console.error('GHL estimate sync is not configured. Submission: '+websiteLead.submissionId);
     }catch(syncError){
       console.error('GHL estimate sync failed. Submission: '+websiteLead.submissionId,syncError instanceof Error?syncError.message:'Unknown error');
