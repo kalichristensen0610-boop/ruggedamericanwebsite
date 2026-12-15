@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 // Server only. Never import this module from a client component.
 const API='https://services.leadconnectorhq.com';
 export const VERIFIED_ESTIMATE_TAG='rae-website-estimate-consented';
-const DISCLOSURE_VERSION='2026-12-13';
+const DISCLOSURE_VERSION='2026-12-15';
 type Estimate={name:string;phone:string;email:string;address:string;service:string;message:string;startedAt:number};
 export type WebsiteLead={submissionId:string;name:string;firstName:string;lastName:string;phone:string;email:string;address:string;requestedService:string;project:string;message:string;page:string;receivedAt:string;consentVersion:string;transactionalConsent:boolean;marketingConsent:boolean;attribution:Record<string,string>};
 

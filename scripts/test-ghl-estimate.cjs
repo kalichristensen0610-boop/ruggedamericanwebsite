@@ -3,8 +3,8 @@ const compiled=ts.transpileModule(fs.readFileSync('lib/ghl-estimate.ts','utf8'),
 const mod={exports:{}};vm.runInNewContext(compiled,{module:mod,exports:mod.exports,require,process:{env:{}},URL,AbortSignal,fetch});
 const {makeWebsiteLead,syncWebsiteLead,requestedService}=mod.exports;
 const data={name:'Internal Test',phone:'8172627170',email:'internal@example.com',address:'76036',service:'Driveway',message:'Internal verification only',startedAt:12345};
-function lead(consent='yes',version='2026-12-13',campaign='concrete-estimate'){
- const form=new FormData();form.set('landing_page',campaign);form.set('sms_consent_version',version);if(consent)form.set('sms_transactional_consent',consent);form.set('utm_source','facebook');return makeWebsiteLead(data,form,'2026-12-13T19:00:00Z');
+function lead(consent='yes',version='2026-12-15',campaign='concrete-estimate'){
+ const form=new FormData();form.set('landing_page',campaign);form.set('sms_consent_version',version);if(consent)form.set('sms_transactional_consent',consent);form.set('utm_source','facebook');return makeWebsiteLead(data,form,'2026-12-15T19:00:00Z');
 }
 function api({dnd=false,status='inactive',duplicate=false,failure=false}={}){
  const calls=[];const fetcher=async(url,init)=>{const body=init.body?JSON.parse(init.body):undefined;calls.push({url,body});
