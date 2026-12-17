@@ -10,7 +10,7 @@ export function MotionEffects(){
   const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
   if(preference.matches||!('IntersectionObserver' in window))return;
   const tracked=new Set<HTMLElement>();
-  const selector='main h1, main h2, main article, main figure, main .brand-shadow, main .brand-shadow-lg, .rae-home-hero > div > div, .rae-page-hero > div > div, #rae-landing-page .rae-hero-copy, #rae-landing-page .rae-card, #rae-landing-page .rae-service-card, #rae-landing-page .rae-review-card';
+  const selector='main h1, main h2, main article, main figure, main .brand-shadow, main .brand-shadow-lg, .rae-main-site .home-step-icon, .rae-main-site .rae-map-title, .rae-main-site .rae-map-selected, .rae-main-site .rae-home details, .rae-main-site .home-service-copy, .rae-main-site .rae-home section[aria-label="Our commitments"] p, .rae-home-hero > div > div, .rae-page-hero > div > div, #rae-landing-page .rae-hero-copy, #rae-landing-page .rae-card, #rae-landing-page .rae-service-card, #rae-landing-page .rae-review-card';
   const reveal=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');reveal.unobserve(entry.target);}});
   },{threshold:.06,rootMargin:'0px 0px -24px 0px'});
