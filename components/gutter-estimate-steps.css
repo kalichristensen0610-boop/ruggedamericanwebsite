@@ -34,3 +34,42 @@ html body .rae-wizard .rae-wizard-choice{min-height:65px;padding:16px;border-rad
 html body .rae-wizard .rae-wizard-selected{background:#fff0e7!important;border-color:#f45514!important;box-shadow:0 0 0 1px #f45514}
 html body .rae-wizard .rae-wizard-choice:focus-within{outline:3px solid #f45514;outline-offset:3px}
 html body .rae-wizard .rae-wizard-next{box-shadow:0 5px 0 #a53308;background:#f45514;color:#201d1a}
+
+/* Concrete campaign only. Keep the original radio group and keyboard controls. */
+.rae-wizard .concrete-photos {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+}
+.rae-wizard .concrete-photos label {
+ position:relative; isolation:isolate; overflow:hidden; cursor:pointer;
+ display:flex; align-items:flex-end; border-radius:15px; background:#35251c;
+ min-height:clamp(100px,24cqi,128px); padding:12px; margin:0;
+}
+.rae-wizard .concrete-photos img {
+ object-fit:cover; object-position:center 62%; z-index:-2;
+}
+.rae-wizard .concrete-photos label::before {
+ content:''; position:absolute; inset:0; z-index:-1;
+ background:linear-gradient(180deg,#1f0e0314 0%,#2d130940 34%,#190b04e8 100%);
+}
+.rae-wizard .concrete-photos input[type=radio] {
+ appearance:none; position:absolute; top:9px; right:9px; width:21px; height:21px;
+ padding:0; min-height:0; margin:0; border-radius:50%; border:2px solid white;
+ background:#1c100760; cursor:pointer; box-shadow:0 1px 5px #0005;
+}
+.rae-wizard .concrete-photos input:checked { background:#e44a10 }
+.rae-wizard .concrete-photos input:checked::after {
+ content:''; position:absolute; left:5px; top:2px; width:6px; height:10px;
+ border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.rae-wizard .concrete-photos label:has(:checked),.rae-wizard .concrete-photos label:hover {
+ box-shadow:0 0 0 3px #f45514;
+}
+.rae-wizard .concrete-photos label:has(:focus-visible) {outline:2px solid #27180c;outline-offset:4px}
+.rae-clean-offer .rae-wizard .concrete-photos label span {
+ color:white!important; -webkit-text-fill-color:white; text-shadow:0 1px 5px #120802;
+ font:700 clamp(14px,3.7cqi,17px)/1.16 Arial,sans-serif; text-transform:none; letter-spacing:-.015em;
+}
+@container (max-width:340px) {
+ .rae-wizard .concrete-photos {gap:9px}
+ .rae-wizard .concrete-photos label {padding:9px; min-height:112px}
+}

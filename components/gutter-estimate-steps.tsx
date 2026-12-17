@@ -1,9 +1,44 @@
 'use client';
+import Image from 'next/image';
 import {SmsConsent} from './sms-consent';
 import {useEffect,useRef,useState} from 'react';
 import './gutter-estimate-steps.css';
+const concreteProjects = [
+  ['Driveway','/concrete-landing/concrete-driveway-hero.webp'],
+  ['Patio','/concrete-landing/stamped-concrete-patio.webp'],
+  ['Sidewalk','/concrete-choices/sidewalk.webp'],
+  ['Walkway','/concrete-choices/walkway.webp'],
+  ['Shop slab','/concrete-projects/shop-slab-finishing.webp'],
+  ['Foundation','/concrete-choices/foundation.webp'],
+  ['Stamped / decorative concrete','/concrete-choices/stamped.webp'],
+  ['Other / Not sure','/concrete-choices/other.webp'],
+] as const;
 const keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
  const titles=['Is your property in Dallas-Fort Worth or a nearby community?','Are you the homeowner?','What can we help you with?','When would you like it done?','Where should we send your free estimate?'];
+function ProjectPhoto(){
+ const [filename,setFilename]=useState('');
+ const [problem,setProblem]=useState('');
+ const picker=useRef<HTMLInputElement>(null);
+ return <div className="concrete-attachment">
+   <label htmlFor="concrete-photo">Project photo or shop plans <span>(optional)</span></label>
+   <p id="photo-info">Add one photo of the site or a screenshot of your plans. JPG, PNG or WebP up to 8 MB.</p>
+   <input id="concrete-photo" ref={picker} type="file" name="photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+    aria-describedby="photo-info" onChange={e=>{
+      const input=e.currentTarget,file=input.files?.[0];
+      const warning=!file?'':!['image/jpeg','image/png','image/webp'].includes(file.type)
+       ?'Choose a JPG, PNG or WebP image. For a PDF, upload a screenshot instead.'
+       :file.size>8*1024*1024||!file.size?'Choose a nonempty image up to 8 MB.':'';
+      if(warning)input.value='';
+      setFilename(warning?'':file?.name||'');
+      setProblem(warning);
+    }}/>
+   {problem&&<p role="alert">{problem}</p>}
+   {filename&&<button type="button" onClick={()=>{
+     if(picker.current)picker.current.value='';
+     setFilename('');picker.current?.focus();
+   }}>Remove image</button>}
+ </div>
+}
 export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:string;projectKind?:'gutters'|'concrete'|'fencing'}){
  const ref=useRef<HTMLFormElement>(null);
  const [step,setStep]=useState(0);
@@ -38,14 +73,25 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  <p className="rae-wizard-intro">Your free estimate starts here.</p>
  <div className="rae-wizard-progress" role="progressbar" aria-label="Estimate progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={step+1}><span style={{width:((step+1)*20)+'%'}}/></div>
  <p className="rae-wizard-step" aria-live="polite">Step {step+1} of 5</p>
- <h3 className="rae-wizard-title" tabIndex={-1}>{titles[step]}</h3>
+ <h3 className="rae-wizard-title" tabIndex={-1}>{projectKind==='concrete' ? ['Is your project in the Dallas–Fort Worth area?', 'Are you the homeowner?', 'What are you looking for?', 'When would you like to get started?', 'How can we reach you?'][step] : titles[step]}</h3>
 
- <p className="rae-wizard-hint">Choose an answer below. Your contact details come at the end.</p>
+ <p className="rae-wizard-hint">{projectKind==='concrete' ? ['We serve DFW and nearby communities.', 'Let us know who’s coordinating the project.', 'Pick the closest match. If you’re unsure, we’ll help you decide.', 'An approximate timeline is fine.', 'Add your contact details and the location of the project.'][step] : 'Choose an answer below. Your contact details come at the end.'}</p>
  <fieldset hidden={step!==0}><legend className="rae-wizard-sr">Service area</legend>{choices('service_area',['Yes','Not sure / Nearby','No'])}</fieldset>
  <fieldset hidden={step!==1}><legend className="rae-wizard-sr">Homeowner</legend>{choices('homeowner',['Yes','No / Helping the owner'])}</fieldset>
- <fieldset hidden={step!==2}><legend className="rae-wizard-sr">{projectKind==='gutters'?'Gutter':projectKind==='concrete'?'Concrete':'Fence'} project</legend>{choices('project_type',projectKind==='concrete'?['Driveway','Patio','Sidewalk or walkway','Shop slab or foundation','Stamped / decorative concrete','Demolition & replacement','Other / Not sure']:projectKind==='fencing'?['Wood Fencing','Wrought Iron Fencing','Chain Link','Pipe Fencing','Gates','Other']:['New seamless gutters','Gutter replacement','Gutter guards','Gutter repair','Gutter cleaning','Not sure / Need advice'])}</fieldset>
+ <fieldset hidden={step!==2}><legend className="rae-wizard-sr">{projectKind==='gutters'?'Gutter':projectKind==='concrete'?'Concrete':'Fence'} project</legend>{projectKind==='concrete' ? (
+   <div className="concrete-photos">
+     {concreteProjects.map(([label,src])=>(
+       <label key={label}>
+         <Image src={src} alt="" fill sizes="(max-width:600px) 42vw, 245px"/>
+         <input type="radio" name="project_type" value={label} required
+           checked={values.project_type===label} onChange={()=>update('project_type',label)}/>
+         <span>{label}</span>
+       </label>
+     ))}
+   </div>
+ ) : choices('project_type',projectKind==='fencing'?['Wood Fencing','Wrought Iron Fencing','Chain Link','Pipe Fencing','Gates','Other']:['New seamless gutters','Gutter replacement','Gutter guards','Gutter repair','Gutter cleaning','Not sure / Need advice'])}</fieldset>
  <fieldset hidden={step!==3}><legend className="rae-wizard-sr">Timeline</legend>{choices('project_timeline',['As soon as possible','Within a month','1 to 3 months','Just planning / Getting prices'])}</fieldset>
- <fieldset hidden={step!==4}><legend className="rae-wizard-sr">Your contact information</legend><div className="rae-wizard-names">{field('First name','first_name','text','given-name')}{field('Last name','last_name','text','family-name')}</div>{field('Phone number','phone','tel','tel')}{field('Email address','email','email','email')}{field('Property address or ZIP','address','text','street-address')}</fieldset>
+ <fieldset hidden={step!==4}><legend className="rae-wizard-sr">Your contact information</legend><div className="rae-wizard-names">{field('First name','first_name','text','given-name')}{field('Last name','last_name','text','family-name')}</div>{field('Phone number','phone','tel','tel')}{field('Email address','email','email','email')}{field('Property address or ZIP','address','text','street-address')}{projectKind==='concrete'&&<ProjectPhoto/>}</fieldset>
  {step===4&&<SmsConsent/>}
  <div className="rae-wizard-actions">{step>0&&<button type="button" className="rae-wizard-back" disabled={sending} onClick={()=>go(step-1)}>Back</button>}<button className="rae-wizard-next" type={step<4?'button':'submit'} onClick={step<4?advance:undefined} disabled={sending}>{sending?'Sending…':step<4?'Next →':'Get My Free Estimate'}</button></div>
  <input type="hidden" name="name" value={((values.first_name||'')+' '+(values.last_name||'')).trim()}/>

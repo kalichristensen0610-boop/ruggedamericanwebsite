@@ -1,0 +1,89 @@
+.rae-clean-offer.local-concrete .clean-hero{
+ background:linear-gradient(100deg,rgba(38,15,6,.94),rgba(96,34,9,.79) 43%,rgba(165,57,9,.42) 80%),url('/concrete-landing/concrete-driveway-hero.webp') center 53%/cover;
+}
+.local-concrete .clean-copy{align-self:center;padding-block:42px}
+.local-concrete .clean-copy .clean-eyebrow{color:#ffca9e;font-size:12px;letter-spacing:.145em;text-transform:uppercase}
+.local-concrete .clean-copy h1{font-size:clamp(48px,5.1vw,78px);line-height:1.02;letter-spacing:-.055em;color:#fff;max-width:14ch;text-wrap:balance}
+.local-concrete .clean-copy h1 span{font:italic 1.14em/.98 Georgia,serif;letter-spacing:-.05em;color:#ffceaa;margin:4px 0 0}
+.local-concrete .clean-copy .clean-intro{color:#fff7ed;font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:45ch;margin:24px 0}
+.local-concrete .local-saving{display:flex;align-items:center;gap:7px;color:#fff6ed;font-size:15px;flex-wrap:wrap;width:fit-content;border-top:1px solid #ffd3b54d;padding-top:18px}
+.local-concrete .local-saving strong{color:#ffb77c;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.local-concrete .clean-form-card .clean-form-heading h2{letter-spacing:-.035em}
+.local-concrete .clean-projects h2,.local-concrete .clean-how h2{letter-spacing:-.035em;text-wrap:balance}
+.local-concrete .concrete-attachment{border:1px dashed #c58d6f;background:#fff8f2;padding:15px;border-radius:12px;min-width:0}
+.local-concrete .concrete-attachment label{font-size:15px;font-weight:700}
+.local-concrete .concrete-attachment label span{font-weight:400}
+.local-concrete .concrete-attachment p{margin:6px 0 12px;font-size:14px;line-height:1.5}
+.local-concrete .concrete-attachment input{display:block;width:100%;min-width:0;max-width:100%;font:14px Arial}
+.local-concrete .concrete-attachment input::file-selector-button{background:#381d0e;color:white;-webkit-text-fill-color:white;padding:10px 12px;margin-right:10px;border:0;border-radius:7px;cursor:pointer;font-weight:700}
+.local-concrete .concrete-attachment button{font-weight:bold;text-decoration:underline;font-size:14px;margin-top:10px}
+.local-concrete .concrete-attachment p[role=alert]{font-weight:bold;margin-top:10px}
+@media(max-width:900px){
+ .local-concrete .clean-copy{display:block;order:0;padding:0}
+ .local-concrete .clean-copy .clean-eyebrow{font-size:10px;letter-spacing:.09em;margin-bottom:14px}
+ .local-concrete .clean-copy h1{font-size:clamp(38px,9vw,58px);max-width:none}
+ .local-concrete .clean-copy .clean-intro{margin:16px 0;font-size:16px}
+ .local-concrete .local-saving{font-size:13px;gap:4px;padding-top:12px}
+ .local-concrete .local-saving strong{font-size:17px}
+ .local-concrete .clean-hero-grid{grid-template-columns:minmax(0,1fr)}
+ .local-concrete #concrete-form{min-width:0}
+}
+
+.local-concrete .story-section{padding-block:clamp(52px,7vw,100px)}
+.local-concrete .story-section h2{font-size:clamp(35px,4.4vw,62px);font-weight:850;letter-spacing:-.055em;line-height:1.06;max-width:18ch;text-wrap:balance}
+.local-concrete .story-section em{color:#a23c15;font:italic 1.06em/.97 Georgia,serif;letter-spacing:-.045em}
+.local-concrete .story-intro{max-width:65ch;color:#60554d;font-size:18px}
+.local-concrete .story-projects{display:grid;gap:54px;margin-top:44px}
+.local-concrete .story-project{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center}
+.local-concrete .story-project.story-reverse{grid-template-columns:1fr 1.1fr}
+.local-concrete .story-reverse .story-image{order:2}
+.local-concrete .story-image{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;border-radius:14px;background:#eae2d8}
+.local-concrete .story-projects article:first-child .story-image img{object-position:center 62%}
+.local-concrete .story-project h3{font-size:clamp(27px,3vw,42px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:16px}
+.local-concrete .story-project-copy>p:not(.clean-eyebrow),.local-concrete .story-owners p:not(.clean-eyebrow){color:#5c524b;font-size:17px}
+.local-concrete .story-process{background:#f7f2eb;border-block:1px solid #e7dcd0}
+.local-concrete .story-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:38px 0 12px}
+.local-concrete .story-steps article{padding:22px 0;border-top:1px solid #be9e86}
+.local-concrete .story-steps span{font-size:15px;color:#a23c15;font-weight:700}
+.local-concrete .story-steps h3{font-size:22px;font-weight:750;line-height:1.2;margin:12px 0}
+.local-concrete .story-steps p{color:#5c524b}
+.local-concrete .story-package,.local-concrete .story-owners,.local-concrete .story-faq{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.local-concrete .story-offer{background:#432012;color:white;border-radius:12px;padding:27px;margin-top:25px}
+.local-concrete .story-offer strong{font-size:46px;color:#ffb783;line-height:1.1;font-weight:900;letter-spacing:-.055em}
+.local-concrete .story-offer p{margin:10px 0;color:#fff3e9}
+.local-concrete .story-offer>a:not(.clean-button){display:block;font-size:12px;text-decoration:underline;margin-top:16px;color:#fff}
+.local-concrete .story-inclusions>div{display:flex;gap:15px;padding:19px 0;border-bottom:1px solid #e0d8d1}
+.local-concrete .story-inclusions svg{flex-shrink:0;color:#a23c15;margin-top:3px}
+.local-concrete .story-inclusions h3{font-weight:750;font-size:20px;margin:0 0 4px}
+.local-concrete .story-inclusions p{font-size:15px;color:#655952}
+.local-concrete .story-gallery{background:#f4eee7}
+.local-concrete .story-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.local-concrete .story-photos a{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:9px}
+.local-concrete .story-photos a:first-child img{object-position:center 60%}
+.local-concrete .story-owners{align-items:center}
+.local-concrete .story-owners .story-image img{object-position:center 40%}
+.local-concrete .story-link{display:inline-flex;align-items:center;gap:6px;color:#a23c15;font-weight:750;text-decoration:underline;text-underline-offset:4px;margin-top:22px}
+.local-concrete .story-review{text-align:center}
+.local-concrete .story-review h2{margin-inline:auto}
+.local-concrete .story-review blockquote{font:italic clamp(22px,3vw,33px)/1.5 Georgia,serif;margin:35px auto 22px;max-width:850px;color:#37291e}
+.local-concrete .story-review cite{font-size:14px;font-style:normal;color:#665750}
+.local-concrete .story-faq details{border-bottom:1px solid #e0d8d1;padding:18px 0}
+.local-concrete .story-faq summary{display:flex;justify-content:space-between;gap:15px;cursor:pointer;font-size:17px;font-weight:750;list-style:none}
+.local-concrete .story-faq summary::-webkit-details-marker{display:none}
+.local-concrete .story-faq summary svg{flex-shrink:0;color:#a23c15}
+.local-concrete .story-faq details[open] svg{transform:rotate(45deg)}
+.local-concrete .story-faq details p{margin:12px 0 0;color:#655952;font-size:16px}
+.local-concrete .story-final{background:linear-gradient(95deg,#35150be8,#6b270dcc),url('/concrete-landing/concrete-driveway-hero.webp') center/cover;color:#fff;text-align:center}
+.local-concrete .story-final .story-section h2{margin-inline:auto;color:#fff;max-width:22ch}
+.local-concrete .story-final .story-section em,.local-concrete .story-final .clean-eyebrow{color:#ffbd90}
+.local-concrete .story-final p{max-width:65ch;margin-inline:auto;color:#fff6ee}
+.local-concrete .story-final-phone{display:inline-block;margin-top:16px;font-weight:700}
+.local-concrete .story-final .story-terms{font-size:12px;margin-top:30px;opacity:.95;max-width:100ch}
+.local-concrete .story-terms a{text-decoration:underline}
+@media(max-width:900px){
+.local-concrete .story-project,.local-concrete .story-project.story-reverse,.local-concrete .story-package,.local-concrete .story-owners,.local-concrete .story-faq{grid-template-columns:1fr;gap:25px}
+.local-concrete .story-reverse .story-image{order:0}
+.local-concrete .story-projects{gap:42px;margin-top:27px}
+.local-concrete .story-steps{grid-template-columns:1fr;gap:12px}
+.local-concrete .story-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
