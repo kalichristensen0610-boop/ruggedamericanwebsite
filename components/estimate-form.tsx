@@ -6,7 +6,7 @@ import {SmsConsent} from './sms-consent';
 
 const groups={
   Gutters:{image:'/landing-projects/white-brick-gutters.webp',options:['Gutter installation','Gutter repair','Gutter guards','Gutter cleaning','Gutters – not sure']},
-  Concrete:{image:'/concrete-projects/residential-driveway-img-2177.webp',options:['Concrete driveway','Concrete patio','Concrete sidewalk','Concrete walkway','Concrete shop slab','Concrete foundation','Stamped or decorative concrete','Concrete – other / not sure']},
+  Concrete:{image:'/concrete-projects/residential-driveway-img-2177.webp',options:['Concrete driveway','Concrete patio','Concrete sidewalk','Concrete walkway','Concrete shop slab','Concrete foundation','Stamped or decorative concrete','Commercial Concrete / Bid Request','Concrete – other / not sure']},
   Roofing:{image:'/service-images/roofing-natural.webp',options:['Roofing inspection','Roofing cash bid','Roofing insurance assistance','Roofing – not sure']},
   Fencing:{image:'/service-images/fencing-natural.webp',options:['Fence installation','Fence replacement','Fence repair','Fencing – not sure']},
   'Patio Covers':{image:'/service-images/patio-cover-natural.webp',options:['Attached patio cover','Freestanding patio cover','Patio cover, tell us more']},
@@ -16,7 +16,7 @@ const groups={
 } as const;
 type Category=keyof typeof groups;
 const categories=Object.keys(groups) as Category[];
-const concreteImages=['/concrete-projects/residential-driveway-img-2177.webp','/concrete-projects/backyard-patio-finish.webp','/concrete-choices/sidewalk.webp','/concrete-choices/walkway.webp','/concrete-projects/shop-slab-finishing.webp','/concrete-choices/foundation.webp','/concrete-choices/stamped.webp','/concrete-choices/other.webp'];
+const concreteImages=['/concrete-projects/residential-driveway-img-2177.webp','/concrete-projects/backyard-patio-finish.webp','/concrete-choices/sidewalk.webp','/concrete-choices/walkway.webp','/concrete-projects/shop-slab-finishing.webp','/concrete-choices/foundation.webp','/concrete-choices/stamped.webp','/concrete-projects/concrete-pump-pour.webp','/concrete-choices/other.webp'];
 const timelines=['As soon as possible','Within a month','1–3 months','Just planning'];
 const attributionKeys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
 function categoryFor(service:string):Category|''{return categories.find(c=>c===service||groups[c].options.some(o=>o===service))||(/concrete|slab|driveway|foundation/i.test(service)?'Concrete':/gutter/i.test(service)?'Gutters':/roof/i.test(service)?'Roofing':/fenc/i.test(service)?'Fencing':/patio cover/i.test(service)?'Patio Covers':/metal|shop|fabrication/i.test(service)?'Metal Shops & Fabrication':/paint/i.test(service)?'Painting':'');}
