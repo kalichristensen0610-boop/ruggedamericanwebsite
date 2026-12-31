@@ -115,5 +115,6 @@
 .rae-about .steel-final p{color:#e8edef;margin-top:12px;font-size:16px}
 .rae-about .steel-final .steel-actions{margin:0}
 @media(max-width:760px){.rae-about-hero{padding-block:38px}.rae-about-hero-grid,.rae-about-story,.rae-about-faith-grid{grid-template-columns:1fr;gap:28px}.rae-main-site #main .rae-about-intro h1{font-size:clamp(54px,13vw,85px)}.rae-about-intro>p:not(.steel-kicker){font-size:16px;line-height:1.6}.rae-about-copy{font-size:16px}.rae-about-faith blockquote{padding:24px}.rae-about .steel-final .steel-actions{width:100%}}
-/* Bring the homepage words into view sooner without cropping away the jobsite. */
-@media(max-width:760px){.rae-home .steel-hero{min-height:570px;align-items:flex-start}.rae-home .steel-hero-content{padding-block:92px 38px}.rae-home .steel-hero-overlay{background:linear-gradient(90deg,#20272b6b,#20272b3a),linear-gradient(0deg,#20272b 0%,#20272bed 36%,#20272ba6 66%,#20272b35 100%)}}
+/* Keep the real foundation visible above the homepage words on mobile. */
+@media(max-width:760px){.rae-home .steel-hero{min-height:570px;align-items:flex-start}.rae-home .steel-hero .steel-hero-img{height:clamp(235px,79vw,345px)!important;object-position:center 92%}.rae-home .steel-hero-content{padding-block:160px 38px}.rae-home .steel-hero-overlay{background:linear-gradient(180deg,#20272b10 0px,#20272b18 100px,#20272b50 145px,#20272bd9 230px,#20272b 345px)}}
+@media(min-width:600px) and (max-width:760px){.rae-home .steel-hero .steel-hero-img{object-position:center 76%}}
