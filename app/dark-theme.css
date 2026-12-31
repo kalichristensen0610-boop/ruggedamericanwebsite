@@ -2,7 +2,7 @@
 :root{color-scheme:light}
 body.rae-dark{background:#fff;color:#211f1b}
 .rae-header{background:#fff!important;color:#211f1b!important;border-color:#e5dfd7!important;box-shadow:0 3px 18px #30231308}
-.rae-header a[aria-label="Rugged American Exteriors home"]{background:#fff;padding:6px;border-radius:6px}
+.rae-header a[aria-label="Rugged American Exteriors home"]{background:transparent;padding:6px;border-radius:6px}
 .rae-page-hero{background:#f6f5f2!important}
 .rae-home .brand-shadow,.brand-shadow,.brand-shadow-lg{border-color:#e6dfd7;border-radius:14px;box-shadow:0 8px 30px #3023130b}
 .rae-footer{background:#f6f5f2!important;color:#211f1b!important;border-top:1px solid #e6dfd7}

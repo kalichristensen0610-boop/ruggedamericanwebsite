@@ -4,7 +4,7 @@
 .rae-clean-offer .clean-shell{width:min(1200px,calc(100% - 40px));margin:auto}
 .rae-clean-offer .clean-header{background:#fff!important;border-bottom:1px solid #e6e3df;padding:16px 0}
 .clean-header-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.rae-clean-offer .clean-logo{width:220px;height:auto;display:block;background:#fff}
+.rae-clean-offer .clean-logo{width:220px;height:auto;display:block;background:transparent}
 .rae-clean-offer .clean-phone{display:flex;align-items:center;gap:9px;font-weight:800;color:#211f1b}
 .rae-clean-offer .clean-hero{background:#f6f5f2;padding:44px 0 52px}
 .clean-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
