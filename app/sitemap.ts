@@ -1,12 +1,8 @@
+export const dynamic='force-static';
 import type {MetadataRoute} from 'next';
-import {allSitePages} from '@/lib/site-routes';
-
+import {primaryPages,servicePages,serviceAreaPages,legalPages} from '@/lib/site-routes';
+import {publicSite} from '@/lib/social-metadata';
 export default function sitemap():MetadataRoute.Sitemap {
-  const base=process.env.NEXT_PUBLIC_SITE_URL||'https://www.example.com';
-  return allSitePages.map(page=>({
-    url:`${base}${page.href==='/'?'':page.href}`,
-    lastModified:new Date(),
-    changeFrequency:'monthly' as const,
-    priority:page.href==='/'?1:page.href.startsWith('/gutter')?.9:.7,
-  }));
+ const paths=[...new Set([...primaryPages,...servicePages,...serviceAreaPages,...legalPages].map(p=>p.href))];
+ return paths.map(path=>({url:`${publicSite}${path==='/'?'':path}`}));
 }

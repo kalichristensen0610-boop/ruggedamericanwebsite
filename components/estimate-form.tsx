@@ -93,7 +93,6 @@ export function EstimateForm({compact=false,fixedService}:{compact?:boolean;fixe
     .rae-guided-form .rae-sms-consent label input[type=checkbox]{width:23px!important;height:23px!important;flex:0 0 23px!important;appearance:auto!important;cursor:pointer}
     .rae-guided-form .rae-sms-consent label span::before{display:block;font-size:17px;font-weight:700;color:#812e0e;margin-bottom:4px;line-height:1.25}
     .rae-guided-form .rae-sms-consent label:first-of-type span::before{content:"Estimate & appointment updates"}
-    .rae-guided-form .rae-sms-consent label:last-of-type span::before{content:"Marketing & special offers"}
     .rae-guided-form .guided-summary>div{min-width:0}
     @media(max-width:480px){.rae-guided-form .guided-actions{flex-direction:column-reverse;align-items:stretch}}
   `}</style>

@@ -1,4 +1,5 @@
 import {ServiceEstimate} from '@/components/service-estimate';
+import {SteelServicePage} from '@/components/steel-service-page';
 import {pageMetadata} from '@/lib/social-metadata';
 import {ServiceProjectPhotos} from '@/components/service-project-photos';
 import {notFound} from 'next/navigation';
@@ -10,7 +11,7 @@ import {PageHero, Checklist, CTA, Eyebrow} from '@/components/sections';
 import {Button} from '@/components/ui/button';
 
 export function generateStaticParams() {
-  return allServices.map((service) => ({slug: service.slug}));
+  return allServices.filter(service => service.slug !== 'concrete').map((service) => ({slug: service.slug}));
 }
 
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
@@ -18,7 +19,8 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   const service = allServices.find((item) => item.slug === slug);
   if (!service) return {};
 
-  return pageMetadata(`${service.name} | DFW Exterior Services`,`${service.desc} Free estimates from a local, family owned, veteran owned DFW exterior company.`,`/${slug}`);
+  if(slug==='gutter-installation')return pageMetadata('Seamless Gutter Installation & Custom Miters | Dallas–Fort Worth','Custom 5-inch and 6-inch seamless gutters, hand-fabricated box miters and custom corners in Dallas–Fort Worth. Request a free gutter installation estimate.','/gutter-installation');
+  return pageMetadata(`${service.name} | Dallas–Fort Worth`,`${service.desc} Free estimates from a local, family owned, veteran owned DFW exterior company.`,`/${slug}`);
 
 }
 
@@ -26,6 +28,7 @@ export default async function Service({params}: {params: Promise<{slug: string}>
   const {slug} = await params;
   const service = allServices.find((item) => item.slug === slug);
   if (!service) notFound();
+  if(slug==='metal-shops'||slug==='patio-covers'||slug==='fencing')return <SteelServicePage slug={slug}/>;
 
   const isGutterInstallation = slug === 'gutter-installation';
   const isGutterService = slug.startsWith('gutter-');
@@ -171,9 +174,9 @@ export default async function Service({params}: {params: Promise<{slug: string}>
                     </article>
                     <article className="bg-white p-6 sm:p-8">
                       <p className="text-xs font-black tracking-[.2em] text-oxide">CUSTOM CORNERS</p>
-                      <h4 className="mt-3 font-display text-2xl uppercase">Fabricated by hand without strip miters</h4>
+                      <h4 className="mt-3 font-display text-2xl uppercase">Custom box miters, fabricated by hand</h4>
                       <p className="mt-3 text-ink/70">
-                        We hand cut and build each inside and outside corner to follow the actual angles of your home. Instead of covering the joint with a bulky miter strip, we create a tailored transition, then fasten and seal it carefully for dependable drainage and a sharper finished look.
+                        We hand cut and build each inside and outside corner to follow the actual angles of your home. Rather than relying on an external strip miter, we fit the corner to the roofline and carefully fasten and seal the joints for a clean, finished appearance.
                       </p>
                     </article>
                   </div>
@@ -186,6 +189,37 @@ export default async function Service({params}: {params: Promise<{slug: string}>
                     ))}
                   </ol>
                 </div>
+
+                <section id="custom-gutter-miters" aria-labelledby="custom-miter-heading" className="mt-12 overflow-hidden border border-ink/15 bg-white">
+                  <div className="grid md:grid-cols-[1fr_.85fr]">
+                    <div className="p-6 sm:p-8">
+                      <Eyebrow>THE DIFFERENCE IS IN THE DETAILS</Eyebrow>
+                      <h3 id="custom-miter-heading" className="mt-3 font-display text-3xl uppercase sm:text-4xl">Custom box miters. Built for your roofline.</h3>
+                      <p className="mt-4 leading-7 text-ink/75">A miter is the corner where two gutter runs change direction. At Rugged American Exteriors, we hand-fabricate custom box miters and corners to fit the individual angles of your home's roofline, rather than using an external strip miter.</p>
+                      <ul className="mt-5 space-y-3 text-ink/75">
+                        <li className="border-l-2 border-oxide pl-3">Measured to fit each inside and outside corner.</li>
+                        <li className="border-l-2 border-oxide pl-3">Careful workmanship for a continuous, refined roofline.</li>
+                        <li className="border-l-2 border-oxide pl-3">Properly fitted, fastened and sealed connections.</li>
+                      </ul>
+                      <div className="mt-6"><Button asChild><Link href="/gutter-installation/estimate">Get a free gutter estimate</Link></Button></div>
+                    </div>
+                    <figure className="self-center bg-white px-6 pb-6 md:px-0 md:pr-6 md:pb-0">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-steel">
+                        <Image src="/service-images/custom-box-miter.webp" alt="Black K-style outside gutter box miter with two open ends and a clean fitted corner, without an external strip" fill sizes="(max-width:767px) 100vw, 38vw" className="object-contain"/>
+                      </div>
+                      <figcaption className="pt-3 text-sm font-semibold text-ink/70">Custom box miter detail</figcaption>
+                    </figure>
+                  </div>
+                  <div className="border-t border-ink/15 bg-steel px-6 py-7 sm:p-8">
+                    <h4 className="font-display text-2xl uppercase">Strip miters vs. box miters vs. custom corners</h4>
+                    <div className="mt-5 grid gap-3 lg:grid-cols-3">
+                      <article className="border border-ink/15 bg-white p-5"><h5 className="text-lg font-bold">Strip miters</h5><p className="mt-3 text-sm leading-6 text-ink/75">A narrow formed metal strip covers the joint between angled gutter runs. It typically uses one main corner joint, with a visible strip over the connection.</p></article>
+                      <article className="border border-ink/15 bg-white p-5"><h5 className="text-lg font-bold">Standard box miters</h5><p className="mt-3 text-sm leading-6 text-ink/75">A separate, wider corner fitting joins two gutter runs. It usually has two gutter-to-fitting connections that need to be secured and sealed.</p></article>
+                      <article className="border-2 border-oxide bg-white p-5"><h5 className="text-lg font-bold">Rugged custom miters</h5><p className="mt-3 text-sm leading-6 text-ink/75">Hand-fabricated to suit the roofline rather than relying on a standard stock corner or external strip. The focus is precise fit, clean transitions and quality sealing.</p></article>
+                    </div>
+                    <p className="mt-5 text-sm leading-6 text-ink/70">Every gutter corner has joints. Leak resistance depends on fit, fastening, sealant and maintenance—not the miter style alone.</p>
+                  </div>
+                </section>
 
                 <div className="mt-12 grid gap-5 sm:grid-cols-2">
                   <div className="border-t-4 border-oxide bg-white p-6">

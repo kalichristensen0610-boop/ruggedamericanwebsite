@@ -1,11 +1,13 @@
 import {pageMetadata} from '@/lib/social-metadata';
 import type {Metadata} from 'next';
-import {PageHero} from '@/components/sections';
+import Image from 'next/image';
+import Link from 'next/link';
+import {latestConcreteProjects} from '@/lib/latest-concrete-projects';
 import {ProjectGallery} from '@/components/project-gallery';
 
-export const metadata:Metadata=pageMetadata('Our Work | DFW Exterior Services','Explore real project photos and roofing footage from Rugged American Exteriors across Dallas Fort Worth.','/gallery');
+export const metadata:Metadata=pageMetadata('Concrete & Construction Project Portfolio | Dallas–Fort Worth','See actual Rugged American Exteriors projects: driveway extensions, stamped patios, slabs, seamless gutters and other construction work across Dallas–Fort Worth.','/gallery');
 
-const newProjects = [
+const newProjects = [...latestConcreteProjects,
 {"src":"/concrete-projects/backyard-patio-finish.webp","alt":"Fresh concrete patio outside a home","title":"Backyard concrete patio","category":"Concrete"},
 {"src":"/concrete-projects/concrete-finish-detail.webp","alt":"Close view of a freshly finished concrete surface beside a home","title":"Concrete finish detail","category":"Concrete"},
 {"src":"/concrete-projects/side-yard-concrete.webp","alt":"Finished concrete walkway beside a brick home","title":"Side yard concrete walkway","category":"Concrete"},
@@ -189,21 +191,19 @@ const projects = [
   },
 ];
 
-export default function Gallery() {
-  return (
-    <>
-      <PageHero
-        eyebrow="OUR WORK"
-        title="Real work. Built for real homes."
-        desc="See our team at work, from roofing projects to gutters and concrete across North Texas."
-      />
-      <section aria-labelledby="project-video-heading" className="border-b border-ink/10 bg-steel px-5 py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-20">
-          <div><p className="text-xs font-black uppercase tracking-[.2em] text-[#b83e12]">From the job site</p><h2 id="project-video-heading" className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">A closer look at<br/>the work behind the roof.</h2><p className="mt-5 max-w-lg text-lg leading-8 text-ink/70">Watch a roofing project in progress with the Rugged American Exteriors team.</p><p className="mt-5 text-sm text-ink/60">Press play to watch. Sound and full screen controls are available in the player.</p></div>
-          <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-ink/15 bg-white shadow-lg"><video controls playsInline preload="metadata" poster="/project-videos/roofing-project-poster.jpg" aria-label="Rugged American Exteriors roofing project in progress" className="aspect-[9/16] w-full bg-black object-contain"><source src="/project-videos/roofing-project.mp4" type="video/mp4"/>Your browser does not support video playback. <a href="/project-videos/roofing-project.mp4">Download the roofing project video</a>.</video></figure>
-        </div>
-      </section>
-      <section id="project-photos" aria-labelledby="project-photos-heading" className="px-5 py-14 md:py-20"><div className="mx-auto max-w-7xl"><div className="mb-8 border-b border-white/15 pb-8"><p className="text-xs font-black uppercase tracking-[.2em] text-oxide">Explore the details</p><h2 id="project-photos-heading" className="mt-3 text-3xl font-extrabold sm:text-5xl">Find the work you want to see.</h2><p className="mt-4 max-w-2xl leading-7 text-ink/70">Browse by project type, then open any photo for a closer look. Finished work and progress photos are kept together by service.</p></div><ProjectGallery projects={[...newProjects,...projects.map(project=>({...project,category:'Gutters'}))]}/></div></section>
-    </>
-  );
-}
+const premiumGutterProjects=[
+ {src:'/gallery/dark-gutters-two-story-home.webp',title:'Two-story seamless gutters',alt:'Dark seamless gutters on a larger two-story home',category:'Gutters'},
+ {src:'/fall-projects/img_4035.webp',title:'Gutters and extended roofline',alt:'Broad exterior view of a two-story North Texas home',category:'Gutters'},
+ {src:'/fall-projects/black-gutters-red-brick-home.webp',title:'Black gutters on red brick',alt:'Dark gutters on a two-story brick home',category:'Gutters'},
+ {src:'/fall-projects/black-gutters-white-brick-home.webp',title:'Black seamless gutters',alt:'Dark seamless gutters on a large light brick home',category:'Gutters'},
+ {src:'/landing-projects/red-brick-corner.webp',title:'Roofline and gutter corners',alt:'Gutters and dark trim along a two-story brick house',category:'Gutters'},
+ {src:'/gallery/customer-projects/porch-gutter-detail.webp',title:'Gutter and porch detail',alt:'Gutters above an architectural brick front porch',category:'Gutters'},
+];
+export default function Gallery(){return <div className="steel-site steel-gallery">
+<section className="steel-full-hero steel-gallery-hero"><Image src="/concrete-projects/latest/stamped-walkway-crew.webp" alt="Rugged American team stamping a concrete walkway" fill priority sizes="100vw" className="object-cover"/><div className="steel-full-shade"/><div className="steel-wrap steel-full-content"><p className="steel-kicker">Rugged American Exteriors · Dallas–Fort Worth</p><h1>Our work.</h1><p>Real projects. Real people. From the first day on site to the finished result.</p><Link href="#project-photos" className="steel-btn">Explore our projects</Link></div></section>
+<section className="steel-section steel-wrap"><div className="steel-heading-row"><div><p className="steel-kicker">Featured project</p><h2>From prep to pour.</h2></div><p>A look at a backyard concrete project, from site preparation to the finished slab.</p></div><div className="steel-before-after">{[{src:'/concrete-projects/latest/patio-site-preparation.webp',alt:'Backyard concrete site preparation with compact equipment and formwork',label:'Site preparation'},{src:'/concrete-projects/latest/patio-completed-aerial.webp',alt:'Aerial view of the completed backyard concrete patio',label:'Finished concrete'}].map(p=><figure key={p.src}><a href={p.src} target="_blank" rel="noopener noreferrer"><Image src={p.src} alt={p.alt} fill sizes="(max-width:760px) 100vw,50vw" className="object-cover"/></a><figcaption>{p.label}</figcaption></figure>)}</div></section>
+<section className="steel-work steel-section"><div className="steel-wrap"><div className="steel-heading-row"><div><p className="steel-kicker">Recent work</p><h2>Built in North Texas.</h2></div><Link className="steel-text-link" href="/concrete">Explore concrete services</Link></div><div className="steel-featured-gallery">{[latestConcreteProjects[0],latestConcreteProjects[4],latestConcreteProjects[1]].map(p=><figure key={p.src}><a href={p.src} target="_blank" rel="noopener noreferrer"><Image src={p.src} alt={p.alt} fill sizes="(max-width:760px) 100vw,33vw" className="object-cover"/><figcaption>{p.title}</figcaption></a></figure>)}</div></div></section>
+<section id="project-photos" className="steel-section steel-wrap"><div className="steel-heading-row"><div><p className="steel-kicker">Project gallery</p><h2>Explore our work.</h2></div><p>Browse by service or open a photo for a closer look.</p></div><ProjectGallery projects={[...newProjects.filter(p=>p.category!=='Gutters'),...premiumGutterProjects]}/></section>
+<section className="steel-work steel-section"><div className="steel-wrap steel-video-row"><div><p className="steel-kicker">On the job</p><h2>Roofing in progress.</h2><p>See a roofing project underway with the Rugged American Exteriors team.</p></div><figure className="steel-video"><video controls playsInline preload="metadata" poster="/project-videos/roofing-project-poster.jpg" aria-label="Rugged American Exteriors roofing project in progress"><source src="/project-videos/roofing-project.mp4" type="video/mp4"/>Your browser does not support video playback.</video></figure></div></section>
+<section className="steel-final"><div className="steel-wrap"><h2>Let's build your next project.</h2><Link href="/contact" className="steel-btn">Get a free estimate</Link></div></section>
+</div>}
