@@ -1,9 +1,51 @@
 import {pageMetadata} from '@/lib/social-metadata';
 import type {Metadata} from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import {Quote} from 'lucide-react';
-import {PageHero,CTA,Eyebrow} from '@/components/sections';
+import {business} from '@/lib/data';
 
-export const metadata:Metadata=pageMetadata('About Us | DFW Exterior Services','Meet Caleb and Kali, the family and veteran owned team behind Rugged American Exteriors in Dallas Fort Worth.','/about');
+export const metadata:Metadata=pageMetadata('About Us | Veteran-Owned DFW Concrete & Construction','Meet Caleb Christensen, U.S. Army veteran and owner of Rugged American Exteriors, a family-owned concrete and construction company serving Dallas–Fort Worth.','/about');
 
-export default function About(){return <><PageHero eyebrow="MEET CALEB & KALI" title="A family behind every promise." desc="We’re the Christensens. North Texas is home, faith is our foundation, and taking care of our neighbors is why we do this."/><section className="px-4 py-20"><div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[.85fr_1.15fr]"><figure className="brand-shadow overflow-hidden border border-ink/15 bg-steel"><div className="relative aspect-[4/3]"><Image src="/concrete-landing/caleb-kali-owners-upright.webp" alt="Caleb and Kali, founders of Rugged American Exteriors" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-center" priority/></div></figure><div><Eyebrow>HEY, WE’RE CALEB AND KALI</Eyebrow><h2 className="font-display text-4xl uppercase md:text-5xl">Our family. Our faith. Our word.</h2><div className="mt-7 space-y-5 text-lg leading-relaxed text-ink/75"><p>We started Rugged American Exteriors because we wanted to build a business our family could be proud of. One where people feel heard, promises mean something, and the work speaks for itself.</p><p>Caleb is a U.S. military veteran who served as a 13F Forward Observer alongside infantry units. Discipline, leadership, and accountability were part of his service, and they’re part of how he approaches our work today.</p><p>After the military, Caleb worked in roofing and exterior home services, managing crews and overseeing projects. Kali brings her experience in marketing for home service businesses. Together, we bring those strengths to a company built around serving our North Texas neighbors.</p><p>We know you have choices when it comes to your home. When you choose us, we want you to know the people behind the name. You can expect honest recommendations, clear communication, respect for your property, and a team that stands behind its work.</p><p>Our faith guides how we treat people and how we work. The scripture below is a reminder of the heart we want to bring to every project.</p></div><blockquote className="relative mt-10 border-l-4 border-oxide bg-[#faf9f6] p-7 text-ink md:p-9"><Quote className="mb-5 text-oxide" aria-hidden="true"/><p className="font-display text-2xl uppercase leading-snug md:text-3xl">“Whatever you do, work at it with all your heart, as working for the Lord.”</p><footer className="mt-5 text-sm font-black uppercase tracking-[.18em] text-oxide">Colossians 3:23</footer></blockquote></div></div></section><CTA/></>}
+export default function About(){
+  return <div className="steel-site rae-about">
+    <section className="rae-about-hero">
+      <div className="steel-wrap rae-about-hero-grid">
+        <div className="rae-about-intro">
+          <p className="steel-kicker">Family owned. Veteran owned.</p>
+          <h1>More than a business.<br/><span>It's our name.</span></h1>
+          <p>For Caleb and Kali Christensen, Rugged American is about building something that lasts. As a U.S. Army veteran and the owner of Rugged American Exteriors, Caleb brings discipline, dedication and pride to every project, from residential improvements to commercial construction.</p>
+          <div className="steel-actions"><Link href="/contact" className="steel-btn">Get a free estimate</Link><Link href="/gallery" className="steel-btn steel-btn-ghost">See our work</Link></div>
+        </div>
+        <figure className="rae-about-portrait">
+          <div><Image src="/concrete-landing/caleb-kali-owners-upright.webp" alt="Caleb Christensen, owner of Rugged American Exteriors, and his wife Kali" fill priority sizes="(max-width:760px) 100vw, 48vw" className="object-cover"/></div>
+          <figcaption>Caleb &amp; Kali Christensen <span>The family behind Rugged American</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section className="steel-section steel-wrap rae-about-story">
+      <div><p className="steel-kicker">Meet the owner</p><h2>Caleb Christensen</h2><p className="rae-about-role">U.S. Army veteran · Owner</p></div>
+      <div className="rae-about-copy">
+        <h3>Built on experience. Defined by integrity.</h3>
+        <p>Rugged American Exteriors was founded by Caleb and Kali Christensen with a clear vision: to raise the standard of what people should expect from a construction company.</p>
+        <p>A U.S. Army veteran, Caleb built his career in construction following his military service, gaining extensive hands-on experience across concrete, roofing, drywall, solar, and interior and exterior remodeling.</p>
+        <p>Having worked at multiple levels of the industry, Caleb understands construction far beyond the sales process. He understands the labor, the logistics, the importance of skilled tradesmen, and what it takes to deliver a project correctly.</p>
+        <p>He also witnessed where the industry falls short. Excessive corporate overhead, inflated pricing, poor communication, and companies prioritizing revenue over reputation.</p>
+        <p><strong>Rugged American was built on the belief that profitability and integrity should never come at the expense of one another.</strong></p>
+        <p>We believe the success of a construction company should be measured by the quality of its work, the strength of its relationships, and its ability to stand behind its commitments.</p>
+        <p>Whether we're working with homeowners, commercial property owners, developers, builders, or general contractors, our standard remains the same: honest pricing, transparent communication, exceptional workmanship, and accountability from start to finish.</p>
+        <p>As a family-owned, veteran-owned company, we're not interested in becoming the biggest name in construction at the expense of becoming a trusted one.</p>
+        <p>We're building a company that people confidently recommend, contractors want to partner with, and customers return to because they know exactly what to expect.</p>
+        <p><strong>Good work builds a business. Integrity builds a reputation. We intend to build both.</strong></p>
+        <p>Your project. Our name.</p>
+      </div>
+    </section>
+    <section className="rae-about-faith steel-section">
+      <div className="steel-wrap rae-about-faith-grid">
+        <div><p className="steel-kicker">The foundation of our business</p><h2>Our family.<br/>Our faith. Our word.</h2><p>Our faith guides how we treat people, how we work and what we hope to build for the next generation. We want Rugged American to be a name our family is proud to carry, and one our customers can trust.</p></div>
+        <blockquote><Quote aria-hidden="true"/><p>“Whatever you do, work at it with all your heart, as working for the Lord.”</p><footer>Colossians 3:23</footer></blockquote>
+      </div>
+    </section>
+    <section className="steel-final"><div className="steel-wrap"><div><h2>Your project. Our name.</h2><p>Let's talk about what you're building in Dallas–Fort Worth.</p></div><div className="steel-actions"><Link href="/contact" className="steel-btn">Get a free estimate</Link><a href={`tel:${business.phoneHref}`} className="steel-btn steel-btn-ghost">Call {business.phone}</a></div></div></section>
+  </div>
+}

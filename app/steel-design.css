@@ -74,3 +74,46 @@
 .rae-nav-drop{position:relative;color:#252b2f}.rae-nav-drop summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;white-space:nowrap;padding:12px 13px;font-size:14px;font-weight:700}.rae-nav-drop summary::-webkit-details-marker{display:none}.rae-nav-drop summary:hover{color:#b84823}.rae-nav-drop[open] summary svg{transform:rotate(180deg)}.rae-nav-drop .rae-nav-menu{display:grid;position:absolute;top:100%;left:0;width:max-content;min-width:235px;max-height:70vh;overflow-y:auto;background:#fff;border-top:3px solid #b84823;box-shadow:0 10px 28px #20252930;padding:7px;z-index:70}.rae-nav-drop .rae-nav-menu a{display:block;font-size:14px!important;padding:10px 13px;color:#252b2f}.rae-nav-drop .rae-nav-menu a:hover,.rae-nav-drop .rae-nav-menu a:focus-visible{background:#edf0f1;color:#a63c1c}.rae-mobile-drop{border:1px solid #d5dce0}.rae-mobile-drop summary{justify-content:space-between;padding:16px}.rae-mobile-drop .rae-nav-menu{position:static;width:100%;box-shadow:none;border-top:1px solid #d5dce0;max-height:none}
 .rae-nav-drop summary:focus-visible{outline:2px solid #b84823;outline-offset:2px}
 .steel-planning{padding-top:20px}.steel-planning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.steel-planning-grid article{border-top:3px solid #b84823;padding:22px 0}.steel-planning-grid p{color:var(--steel-copy);line-height:1.65;margin-top:12px}.steel-home-exteriors{padding-top:0}.rae-main-site #main .rae-home .steel-hero h1{font-size:clamp(68px,8vw,112px)}@media(max-width:760px){.steel-planning-grid{grid-template-columns:1fr;gap:12px}.rae-main-site #main .rae-home .steel-hero h1{font-size:clamp(45px,12vw,75px)}.rae-main-site #main .steel-full-content h1{overflow-wrap:break-word}}
+
+/* Full-width patriotic masthead, inspired by the Rugged American truck livery. */
+.rae-patriot-banner{position:relative;isolation:isolate;overflow:hidden;background:#22282c;color:#fff;border-bottom:2px solid #bb4924}
+.rae-patriot-flag{position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(-5deg,#343c41 0 8px,#6a7277 8px 16px);opacity:.65}
+.rae-patriot-flag::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#22282cbd 24%,#22282cee 44%,#22282cee 58%,#22282c80 100%)}
+.rae-patriot-stars{position:absolute;inset:0 auto 0 0;width:clamp(115px,17vw,260px);background:#242a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden;transform:skewY(-5deg) scale(1.12);transform-origin:left center;color:#a0a8ac}
+.rae-patriot-stars span{display:block;font-size:9px;line-height:7px;letter-spacing:clamp(7px,1.2vw,17px);padding-left:10px;white-space:nowrap}
+.rae-patriot-inner{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:1320px;min-height:54px;margin-inline:auto;padding:9px 28px;text-transform:uppercase}
+.rae-patriot-motto{margin:0;font-family:RuggedSteel,Impact,'Arial Narrow',sans-serif;font-size:clamp(23px,2.15vw,30px);line-height:1;letter-spacing:.055em;font-weight:700;text-align:center;white-space:nowrap;text-shadow:0 1px 3px #1119}
+.rae-patriot-motto span{color:#ffad78}
+.rae-patriot-region,.rae-patriot-ownership{font-family:RuggedInter,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.11em;color:#f6f6f6;text-shadow:0 1px 5px #15191c}
+.rae-patriot-ownership{text-align:right}.rae-patriot-ownership span{color:#ffad78}
+@media(max-width:760px){.rae-patriot-inner{grid-template-columns:1fr;justify-items:center;gap:5px;padding:10px 15px;min-height:58px}.rae-patriot-region{display:none}.rae-patriot-ownership{font-size:9px;text-align:center;letter-spacing:.09em}.rae-patriot-flag{opacity:.42}.rae-patriot-flag::after{background:linear-gradient(90deg,transparent,#22282cbd 39%,#22282cbd 76%,#22282c7a)}.rae-patriot-motto{font-size:24px}}
+@media(max-width:320px){.rae-patriot-motto{font-size:21px}}
+
+/* Keep the homepage headline and estimate buttons closer to the top on phones. */
+@media(max-width:760px){.rae-home .steel-hero{min-height:620px}.rae-home .steel-hero-content{padding-block:155px 42px}}
+
+/* Owner story: match the steel-and-orange brand and keep the family photo intact. */
+.rae-about-hero{background:#242b2f;color:white;padding-block:62px}
+.rae-about-hero-grid{display:grid;grid-template-columns:1.03fr 1fr;gap:54px;align-items:center}
+.rae-about-intro .steel-kicker{color:#ffad78}
+.rae-main-site #main .rae-about-intro h1{font-size:clamp(65px,7.1vw,108px);line-height:.9;text-transform:uppercase;color:#fff;margin-bottom:24px}
+.rae-about-intro h1 span{color:#ee9a67}
+.rae-about-intro>p:not(.steel-kicker){color:#e8edef;max-width:550px;font-size:18px;line-height:1.65}
+.rae-about-portrait{margin:0;background:#30393e;border-bottom:3px solid #bb4924}
+.rae-about-portrait>div{position:relative;aspect-ratio:1800/1318;overflow:hidden}
+.rae-about-portrait figcaption{display:flex;flex-wrap:wrap;gap:5px 14px;justify-content:space-between;align-items:center;padding:15px 17px;font-weight:700;font-size:15px;color:white}
+.rae-about-portrait figcaption span{font-weight:400;font-size:12px;color:#d2dade}
+.rae-about-story,.rae-about-faith-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.rae-about-role{margin-top:14px;color:#a63c1c;font-size:15px;font-weight:700}
+.rae-about-copy{display:grid;gap:18px;font-size:17px;line-height:1.75;color:var(--steel-copy)}
+.rae-about-faith{background:#e8ecee;border-block:1px solid #d5dce0}
+.rae-about-faith-grid>div>p:not(.steel-kicker){margin-top:22px;max-width:510px;font-size:17px;line-height:1.65;color:var(--steel-copy)}
+.rae-about-faith blockquote{background:#fff;border-left:4px solid #bb4924;padding:30px;margin:0}
+.rae-about-faith blockquote svg{color:#bb4924;margin-bottom:15px}
+.rae-about-faith blockquote p{font-family:RuggedSteel,Impact,sans-serif;font-size:clamp(28px,3vw,41px);line-height:1.15;color:#252d32}
+.rae-about-faith blockquote footer{margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a63c1c}
+.rae-about .steel-final p{color:#e8edef;margin-top:12px;font-size:16px}
+.rae-about .steel-final .steel-actions{margin:0}
+@media(max-width:760px){.rae-about-hero{padding-block:38px}.rae-about-hero-grid,.rae-about-story,.rae-about-faith-grid{grid-template-columns:1fr;gap:28px}.rae-main-site #main .rae-about-intro h1{font-size:clamp(54px,13vw,85px)}.rae-about-intro>p:not(.steel-kicker){font-size:16px;line-height:1.6}.rae-about-copy{font-size:16px}.rae-about-faith blockquote{padding:24px}.rae-about .steel-final .steel-actions{width:100%}}
+/* Bring the homepage words into view sooner without cropping away the jobsite. */
+@media(max-width:760px){.rae-home .steel-hero{min-height:570px;align-items:flex-start}.rae-home .steel-hero-content{padding-block:92px 38px}.rae-home .steel-hero-overlay{background:linear-gradient(90deg,#20272b6b,#20272b3a),linear-gradient(0deg,#20272b 0%,#20272bed 36%,#20272ba6 66%,#20272b35 100%)}}
