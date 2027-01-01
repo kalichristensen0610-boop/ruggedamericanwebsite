@@ -1,3 +1,4 @@
+import {facebookLine} from '@/lib/phone-lines';
 import type {Metadata} from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -18,7 +19,7 @@ const services=[
   ['Gates','Plan an entry that fits how you use your yard, from a walk gate to a wider opening for equipment.'],
   ['Other','Have a different style in mind or need help choosing? Tell us what you’re looking for.'],
 ];
-const phone='(817) 799-6434',dial='tel:+18177996434';
+const phone=facebookLine.phone,dial=`tel:${facebookLine.phoneHref}`;
 export default function FencingOfferPage(){return <div className="rae-clean-offer">
 <header className="clean-header"><div className="clean-shell clean-header-row"><Link href="/" aria-label="Rugged American Exteriors home"><Image src="/rugged-american-exteriors-logo-transparent.png" alt="Rugged American Exteriors" width={2058} height={764} priority className="clean-logo"/></Link><a className="clean-phone" href={dial}><Phone size={18}/><span>Call {phone}</span></a></div></header>
 <main><section className="clean-hero"><div className="clean-shell clean-hero-grid"><div className="clean-copy"><p className="clean-eyebrow">DALLAS-FORT WORTH · FAMILY &amp; VETERAN OWNED</p><div className="clean-offer-tag">15% Off Fencing</div><h1>Better fences. Better backyards.<span>Save 15% on fencing.</span></h1><p className="clean-intro">More privacy for dinner outside, a secure yard for the dog, or a fresh start for a fence that’s seen better days. From wood privacy fences to wrought iron, chain link, pipe fencing, and gates, we’ll help you find the right fit for your Dallas-Fort Worth property.</p><div className="clean-hero-photo"><Image src="/service-images/fencing-natural.webp" alt="Wood privacy fence along a backyard" fill priority sizes="(min-width:1024px) 50vw,100vw" className="object-cover"/></div></div><div id="fencing-form" className="clean-form-card"><div className="clean-form-heading"><p>FREE ESTIMATE · NO OBLIGATION</p><h2>Let’s plan your new fence.</h2></div><GutterEstimateSteps campaign="fencing-15-off" projectKind="fencing"/><a className="clean-form-call" href={dial}><Phone size={18}/>Call {phone}</a><a className="clean-terms-link" href="#fencing-terms">See offer details</a></div></div></section>

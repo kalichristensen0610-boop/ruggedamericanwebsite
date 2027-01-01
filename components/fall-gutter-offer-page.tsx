@@ -1,3 +1,4 @@
+import {facebookLine} from '@/lib/phone-lines';
 import Image from 'next/image';
 import Link from 'next/link';
 import {Phone,ArrowRight,Check} from 'lucide-react';
@@ -19,8 +20,7 @@ type Props={
 };
 
 
-const landingPhone='(817) 799-6434';
-const landingPhoneHref='+18177996434';
+const {phone:landingPhone,phoneHref:landingPhoneHref}=facebookLine;
 const photos=[
  ['red-brick-gutters','Seamless gutters and downspout on a red brick home'],
  ['red-brick-corner','Custom gutter corner around a bay window'],

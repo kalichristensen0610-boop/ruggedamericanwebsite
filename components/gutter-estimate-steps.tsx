@@ -1,4 +1,5 @@
 'use client';
+import {facebookLine} from '@/lib/phone-lines';
 import Image from 'next/image';
 import {SmsConsent} from './sms-consent';
 import {useEffect,useRef,useState} from 'react';
@@ -101,7 +102,7 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  <input type="hidden" name="contact" value="Phone"/><input type="hidden" name="startedAt" value={startedAt}/><input type="hidden" name="return_to" value={returnTo}/><input type="hidden" name="landing_page" value={campaign}/>
  {keys.map(key=><input type="hidden" key={key} name={key} value={attribution[key]||''}/>)}
  <div className="rae-wizard-sr" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
- {error&&<p role="alert">We couldn’t send your request. Please try again or call (817) 262-7170.</p>}
+ {error&&<p role="alert">We couldn’t send your request. Please try again or call {facebookLine.phone}.</p>}
  <p className="rae-wizard-note">Submitting requests an estimate; SMS consent is optional and collected separately above.{campaign==='seamless-gutters-10-off'?' The 10% offer applies to eligible seamless gutter installation and replacement; offer terms apply.':''}</p>
  </form>;
 }

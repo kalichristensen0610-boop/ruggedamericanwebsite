@@ -1,4 +1,5 @@
 'use client';
+import {officeLine} from '@/lib/phone-lines';
 import {useEffect,useRef,useState} from 'react';
 import Image from 'next/image';
 import {Check,ChevronLeft,ChevronRight,Upload,ShieldCheck,ClipboardCheck} from 'lucide-react';
@@ -55,7 +56,7 @@ export function EstimateForm({compact=false,fixedService}:{compact?:boolean;fixe
    if(!fixedService){const requested=url.searchParams.get('service')||'';const c=categoryFor(requested);if(c){setCategory(c);if(groups[c].options.some(o=>o===requested))setService(requested);}}
    setAttribution(Object.fromEntries(attributionKeys.map(k=>[k,url.searchParams.get(k)||''])));
    url.searchParams.delete('estimate_status');setReturnTo(url.pathname+url.search);
-   if(result==='error'){setState('error');setError('We could not send your request. Please try again or call (817) 262-7170.');}
+   if(result==='error'){setState('error');setError(`We could not send your request. Please try again or call ${officeLine.phone}.`);}
    if(result==='success')setState('success');
    if(result)window.history.replaceState({},'',url.pathname+url.search+url.hash);
  },[fixedService]);

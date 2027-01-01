@@ -4,13 +4,7 @@ import {usePathname} from 'next/navigation';
 import {Footer,Header,PersistentActions} from './site';
 import {FinancingBanner} from './financing-banner';
 
-const standaloneRoutes=new Set([
-  '/estimate-a',
-  '/beat-the-leaves-15-off',
-  '/fall-seamless-gutters-500-off',
-  '/concrete-estimate',
-  '/fencing-15-off',
-]);
+import {facebookLandingPaths as standaloneRoutes} from '@/lib/phone-lines';
 
 export function SiteShell({children}:{children:React.ReactNode}){
   const pathname=usePathname();

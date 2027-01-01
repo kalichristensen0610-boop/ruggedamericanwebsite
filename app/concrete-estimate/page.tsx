@@ -1,3 +1,4 @@
+import {facebookLine} from '@/lib/phone-lines';
 import type {Metadata} from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,7 +41,7 @@ const faqs=[
  ['Where do you work?','We serve Dallas–Fort Worth and surrounding North Texas communities. Send your project address so we can confirm availability.'],
 ];
 function ProjectCTA({children}:{children:React.ReactNode}){return <a className="clean-button" href="#concrete-form">{children}<ArrowRight size={17}/></a>}
-const phone='(817) 799-6434',dial='tel:+18177996434';
+const phone=facebookLine.phone,dial=`tel:${facebookLine.phoneHref}`;
 const photos=[["/concrete-projects/backyard-patio-finish.webp","Fresh concrete patio outside a home"],["/concrete-projects/residential-driveway-img-2177.webp","Newly poured residential concrete driveway leading to a three-car garage"],["/concrete-projects/concrete-finish-detail.webp","Close view of a freshly finished concrete surface beside a home"],["/concrete-projects/side-yard-concrete.webp","Finished concrete walkway beside a brick home"],["/concrete-projects/shop-slab-finishing.webp", "Crew finishing a new concrete slab beside a metal shop"], ["/concrete-projects/reinforced-shop-slab.webp", "Forms, vapor barrier, and reinforcement ready for a concrete pour"], ["/concrete-projects/concrete-pump-pour.webp", "Concrete crew placing a slab with a pump truck"]];
 export default function ConcreteEstimatePage(){return <div className="rae-clean-offer local-concrete">
 <header className="clean-header"><div className="clean-shell clean-header-row"><Link href="/" aria-label="Rugged American Exteriors home"><Image src="/rugged-american-exteriors-logo-transparent.png" alt="Rugged American Exteriors" width={2058} height={764} priority className="clean-logo"/></Link><a className="clean-phone" href={dial}><Phone size={18}/><span>Call {phone}</span></a></div></header>
