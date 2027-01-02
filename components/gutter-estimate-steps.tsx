@@ -15,6 +15,7 @@ const concreteProjects = [
   ['Commercial Concrete / Bid Request','/concrete-projects/concrete-pump-pour.webp'],
   ['Other / Not sure','/concrete-choices/other.webp'],
 ] as const;
+const needsProjectContact=(project:string|undefined)=>project==='Commercial Concrete / Bid Request'||project==='Other / Not sure';
 const keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
  const titles=['Is your property in Dallas-Fort Worth or a nearby community?','Are you the homeowner?','What can we help you with?','When would you like it done?','Where should we send your free estimate?'];
 function ProjectPhoto(){
@@ -51,7 +52,14 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  const [returnTo,setReturnTo]=useState('/'+campaign);
  const [attribution,setAttribution]=useState<Record<string,string>>({});
  useEffect(()=>{const url=new URL(window.location.href);setError(url.searchParams.get('estimate_status')==='error');url.searchParams.delete('estimate_status');setReturnTo(url.pathname+url.search);setAttribution(Object.fromEntries(keys.map(key=>[key,url.searchParams.get(key)||''])));},[]);
- function update(name:string,value:string){setValues(old=>({...old,[name]:value}));}
+ const concrete=projectKind==='concrete';
+ const projectContact=concrete&&needsProjectContact(values.project_type);
+ function update(name:string,value:string){setValues(old=>{
+   if(concrete&&name==='project_type'&&needsProjectContact(old.project_type)!==needsProjectContact(value)){
+     return {...old,homeowner:'',project_contact:'',[name]:value};
+   }
+   return {...old,[name]:value};
+ });}
  function go(next:number){setStep(next);requestAnimationFrame(()=>ref.current?.querySelector<HTMLElement>('.rae-wizard-title')?.focus());}
  function advance(){
    if(sending)return;
@@ -75,12 +83,15 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
  <p className="rae-wizard-intro">Your free estimate starts here.</p>
  <div className="rae-wizard-progress" role="progressbar" aria-label="Estimate progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={step+1}><span style={{width:((step+1)*20)+'%'}}/></div>
  <p className="rae-wizard-step" aria-live="polite">Step {step+1} of 5</p>
- <h3 className="rae-wizard-title" tabIndex={-1}>{projectKind==='concrete' ? ['Is your project in the Dallas–Fort Worth area?', 'Are you the homeowner?', 'What are you looking for?', 'When would you like to get started?', 'How can we reach you?'][step] : titles[step]}</h3>
+ <h3 className="rae-wizard-title" tabIndex={-1}>{projectKind==='concrete' ? ['What project are you working on?', projectContact?'Are you the main point of contact for this project?':'Are you the homeowner?', 'Is your project located in DFW?', 'When would you like to get started?', 'How can we reach you?'][step] : titles[step]}</h3>
 
- <p className="rae-wizard-hint">{projectKind==='concrete' ? ['We serve DFW and nearby communities.', 'Let us know who’s coordinating the project.', 'Pick the closest match. If you’re unsure, we’ll help you decide.', 'An approximate timeline is fine.', 'Add your contact details and the location of the project.'][step] : 'Choose an answer below. Your contact details come at the end.'}</p>
- <fieldset hidden={step!==0}><legend className="rae-wizard-sr">Service area</legend>{choices('service_area',['Yes','Not sure / Nearby','No'])}</fieldset>
- <fieldset hidden={step!==1}><legend className="rae-wizard-sr">Homeowner</legend>{choices('homeowner',['Yes','No / Helping the owner'])}</fieldset>
- <fieldset hidden={step!==2}><legend className="rae-wizard-sr">{projectKind==='gutters'?'Gutter':projectKind==='concrete'?'Concrete':'Fence'} project</legend>{projectKind==='concrete' ? (
+ <p className="rae-wizard-hint">{projectKind==='concrete' ? ['Pick the closest match. If you’re unsure, we’ll help you decide.', projectContact?'Let us know who’s coordinating the project.':'Let us know if you own the property.', 'We serve DFW and nearby communities.', 'An approximate timeline is fine.', 'Add your contact details and the location of the project.'][step] : 'Choose an answer below. Your contact details come at the end.'}</p>
+ {[...(concrete?['project','role','area']:['area','role','project'])].map(section=>section==='area' ? (
+ <fieldset key="area" hidden={step!==(concrete?2:0)}><legend className="rae-wizard-sr">Service area</legend>{choices('service_area',['Yes','Not sure / Nearby','No'])}</fieldset>
+ ) : section==='role' ? (
+ <fieldset key="role" hidden={step!==1}><legend className="rae-wizard-sr">{projectContact?'Project contact':'Homeowner'}</legend>{projectContact?choices('project_contact',['Yes','No / Helping coordinate']):choices('homeowner',['Yes','No / Helping the owner'])}</fieldset>
+ ) : (
+ <fieldset key="project" hidden={step!==(concrete?0:2)}><legend className="rae-wizard-sr">{projectKind==='gutters'?'Gutter':projectKind==='concrete'?'Concrete':'Fence'} project</legend>{projectKind==='concrete' ? (
    <div className="concrete-photos">
      {concreteProjects.map(([label,src])=>(
        <label key={label}>
@@ -92,13 +103,14 @@ export function GutterEstimateSteps({campaign,projectKind='gutters'}:{campaign:s
      ))}
    </div>
  ) : choices('project_type',projectKind==='fencing'?['Wood Fencing','Wrought Iron Fencing','Chain Link','Pipe Fencing','Gates','Other']:['New seamless gutters','Gutter replacement','Gutter guards','Gutter repair','Gutter cleaning','Not sure / Need advice'])}</fieldset>
+ ))}
  <fieldset hidden={step!==3}><legend className="rae-wizard-sr">Timeline</legend>{choices('project_timeline',['As soon as possible','Within a month','1 to 3 months','Just planning / Getting prices'])}</fieldset>
  <fieldset hidden={step!==4}><legend className="rae-wizard-sr">Your contact information</legend><div className="rae-wizard-names">{field('First name','first_name','text','given-name')}{field('Last name','last_name','text','family-name')}</div>{field('Phone number','phone','tel','tel')}{field('Email address','email','email','email')}{field('Property address or ZIP','address','text','street-address')}{projectKind==='concrete'&&<ProjectPhoto/>}</fieldset>
  {step===4&&<SmsConsent/>}
  <div className="rae-wizard-actions">{step>0&&<button type="button" className="rae-wizard-back" disabled={sending} onClick={()=>go(step-1)}>Back</button>}<button className="rae-wizard-next" type={step<4?'button':'submit'} onClick={step<4?advance:undefined} disabled={sending}>{sending?'Sending…':step<4?'Next →':'Get My Free Estimate'}</button></div>
  <input type="hidden" name="name" value={((values.first_name||'')+' '+(values.last_name||'')).trim()}/>
  <input type="hidden" name="service" value={values.project_type||''}/>
- <input type="hidden" name="message" value={'Campaign: '+campaign+'. Project: '+(values.project_type||'')+'. Service area: '+(values.service_area||'')+'. Homeowner: '+(values.homeowner||'')+'. Timeline: '+(values.project_timeline||'')+'.'}/>
+ <input type="hidden" name="message" value={'Campaign: '+campaign+'. Project: '+(values.project_type||'')+'. Service area: '+(values.service_area||'')+'. '+(projectContact?'Main project contact: '+(values.project_contact||''):'Homeowner: '+(values.homeowner||''))+'. Timeline: '+(values.project_timeline||'')+'.'}/>
  <input type="hidden" name="contact" value="Phone"/><input type="hidden" name="startedAt" value={startedAt}/><input type="hidden" name="return_to" value={returnTo}/><input type="hidden" name="landing_page" value={campaign}/>
  {keys.map(key=><input type="hidden" key={key} name={key} value={attribution[key]||''}/>)}
  <div className="rae-wizard-sr" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
